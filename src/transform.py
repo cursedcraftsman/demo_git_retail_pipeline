@@ -22,3 +22,17 @@ def clean_sales(df):
     ]
 
     return df
+
+def aggregate_sales(df):
+    df = df.copy()
+
+    # Calculate revenue for each order
+    df["revenue"] = df["quantity"] * df["price"]
+
+    # Calculate total revenue by product
+    summary = df.groupby("product", as_index=False).agg(
+        total_quantity=("quantity", "sum"),
+        total_revenue=("revenue", "sum")
+    )
+
+    return summary
